@@ -1,0 +1,9 @@
+- name: List Users
+  hosts: all
+  tasks:
+   - name: List system users
+     ansible.builtin.command: "cut -d: -f1 /etc/passwd"
+     register: users_list
+   - name: Display users
+     debug:
+       var: users_list.stdout_lines
